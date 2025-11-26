@@ -1,0 +1,26 @@
+# config.yaml
+
+# 模型与数据配置
+model_name: "/data/zf/models/chinese-roberta-wwm-ext-large"
+
+# 数据路径
+data_dir: "./data"
+label_file: "${data_dir}/labels.txt"
+train_file: "${data_dir}/train.jsonl"
+dev_file: "${data_dir}/dev.jsonl"
+test_file: "${data_dir}/test.jsonl"
+model_save_dir: "./models/best_model"
+
+# 训练参数
+max_length: 256
+train_batch_size: 16
+eval_batch_size: 32
+learning_rate: 2e-5
+epochs: 3
+weight_decay: 0.01
+warmup_ratio: 0.1
+seed: 42
+
+# GPU 配置
+gpu_ids: [0]  # 多GPU: [0,1] 使用DDP
+use_distributed: false  # 启用分布式训练
